@@ -1,0 +1,22 @@
+version: 1.12.0
+schema_data_changes:
+  entries:
+    - models:
+        - stripe__subscription_item_mrr_report
+      change_type: "Changed field/model"
+      old: "`contract_mrr_type` never returns `reactivation`. A first paid month after a $0 month (for example, a trial) is `expansion`."
+      new: "`contract_mrr_type` is `reactivation` when MRR returns after 3 months at zero. It is `new` for the first month with MRR above zero."
+      is_breaking: false
+      notes: Matches the documented classification. `reactivation` is now checked before `expansion`.
+    - models:
+        - stripe__line_item_enhanced
+      change_type: "Changed field/model"
+      old: A charge with several refunds repeats each line item once per refund. The header row `refund_amount` and `fee_amount` keep only one refund.
+      new: Each line item appears once. Refund amounts and refund fees are summed per charge.
+      is_breaking: false
+      notes: Refunds are now aggregated per charge before the join, the same way discounts are aggregated per invoice.
+contributors:
+  - name: Bishop Kammeraad
+    github_handle: porkedchop
+    contribution: "Reported and fixed both issues in #161."
+    pr_number: 162
