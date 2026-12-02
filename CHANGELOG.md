@@ -1,3 +1,28 @@
+# dbt_stripe v1.12.0
+
+[PR #176](https://github.com/fivetran/dbt_stripe/pull/176) includes the following updates:
+
+## Schema/Data Change
+**3 total changes • 0 possible breaking changes**
+
+| Data Model(s) | Change type | Old | New | Notes |
+| ------------- | ----------- | --- | --- | ----- |
+| stripe__subscription_item_mrr_report | Changed field/model | `contract_mrr_type` never returns `reactivation`. A first paid month after a $0 month (for example, a trial) is `expansion`. | `contract_mrr_type` is `reactivation` when MRR returns after 3 months at zero. It is `new` for the first month with MRR above zero. | Matches the documented classification. `reactivation` is now checked before `expansion`. |
+| stripe__line_item_enhanced | Changed field/model | A charge with several refunds repeats each line item once per refund. The header row `refund_amount` and `fee_amount` keep only one refund. | Each line item appears once. Refund amounts and refund fees are summed per charge. | Refunds are now aggregated per charge before the join, the same way discounts are aggregated per invoice. |
+| stripe__customer_overview | Changed field/model | One `No Customer ID` row for each customer ID that has transactions but no matching customer record. | One `No Customer ID` row per `source_relation` that adds up all transactions with no matching customer record. | All transactions without a customer now roll up into a single record, as intended. Totals across the model don't change, and the model has one row per `source_relation` and `customer_id`. See [PR #174](https://github.com/fivetran/dbt_stripe/pull/174). |
+
+## Bug Fix
+- **Unioned connections with overlapping IDs**: Adds `source_relation` to joins that were missing it, so records from one unioned connection no longer match records from another connection with the same ID. ([PR #171](https://github.com/fivetran/dbt_stripe/pull/171))
+  - `stripe__subscription_details`: Invoice line items now join to invoices on both `invoice_id` and `source_relation`. Before this fix, `average_line_item_amount` and `avg_num_line_items` could be inflated when unioned connections shared invoice IDs.
+  - `stripe__balance_transactions`: Payment method cards now join to payment methods on both `payment_method_id` and `source_relation`. Before this fix, rows could be duplicated, or `payment_method_brand` and `payment_method_funding` could come from another connection, when unioned connections shared payment method IDs.
+
+## Under the Hood
+- Removes the unused `payout_id` column from `get_balance_transaction_columns()` and the `balance_transaction_data` integration test seed ([PR #168](https://github.com/fivetran/dbt_stripe/pull/168)).
+  - Stripe stops populating `BALANCE_TRANSACTION.payout_id` starting December 10, 2026. The package already sources `payout_id` from `PAYOUT_BALANCE_TRANSACTION` and `PAYOUT` in `stripe__balance_transactions`, so model output does not change.
+
+## Contributors
+- [@porkedchop](https://github.com/porkedchop) ([PR #162](https://github.com/fivetran/dbt_stripe/pull/162))
+
 # dbt_stripe v1.11.0
 
 [PR #175](https://github.com/fivetran/dbt_stripe/pull/175) includes the following updates:
