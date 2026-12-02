@@ -16,7 +16,5 @@ schema_data_changes:
       is_breaking: false
       notes: Refunds are now aggregated per charge before the join, the same way discounts are aggregated per invoice.
 contributors:
-  - name: Bishop Kammeraad
-    github_handle: porkedchop
-    contribution: "Reported and fixed both issues in #161."
+  - github_handle: porkedchop
     pr_number: 162
