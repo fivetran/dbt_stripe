@@ -16,6 +16,12 @@ schema_data_changes:
       new: Each line item appears once. Refund amounts and refund fees are summed per charge.
       is_breaking: false
       notes: Refunds are now aggregated per charge before the join, the same way discounts are aggregated per invoice.
+bug_fixes:
+  - title: "Unioned connections with overlapping IDs"
+    description: "Adds `source_relation` to joins that were missing it, so records from one unioned connection no longer match records from another connection with the same ID. ([PR #171](https://github.com/fivetran/dbt_stripe/pull/171))"
+    details:
+      - "`stripe__subscription_details`: Invoice line items now join to invoices on both `invoice_id` and `source_relation`. Before this fix, `average_line_item_amount` and `avg_num_line_items` could be inflated when unioned connections shared invoice IDs."
+      - "`stripe__balance_transactions`: Payment method cards now join to payment methods on both `payment_method_id` and `source_relation`. Before this fix, rows could be duplicated, or `payment_method_brand` and `payment_method_funding` could come from another connection, when unioned connections shared payment method IDs."
 under_the_hood:
   - description: "Removes the unused `payout_id` column from `get_balance_transaction_columns()` and the `balance_transaction_data` integration test seed ([PR #168](https://github.com/fivetran/dbt_stripe/pull/168))."
     details:
