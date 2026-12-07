@@ -1,7 +1,7 @@
 config-version: 2
 name: 'stripe'
 
-version: '1.12.0'
+version: '1.13.0'
 require-dbt-version: [">=1.10.0", "<3.0.0"]
 
 models:
@@ -18,7 +18,7 @@ models:
       +materialized: table
       +schema: stg_stripe
       tmp:
-        +materialized: view
+        +materialized: "{{ 'table' if target.type == 'lakecompute' else 'view' }}"
 
 vars:
   stripe:
