@@ -9,3 +9,5 @@ il_react_mar,in_il_react_mar,2026-11-30 00:00:00,0,usd,subscription,TRUE,TRUE,20
 il_react_jun,in_il_react_jun,2026-11-30 00:00:00,2999,usd,subscription,TRUE,TRUE,2025-07-01 00:00:00,2025-06-01 00:00:00,price_2,FALSE,1,sdgfs4536,si_reactivation,subscription,il_react_jun,{},2999
 il_trial_jan,in_il_trial_jan,2026-11-30 00:00:00,0,usd,subscription,TRUE,TRUE,2025-02-01 00:00:00,2025-01-01 00:00:00,price_2,FALSE,1,sdgfs4536,si_trial,subscription,il_trial_jan,{},0
 il_trial_feb,in_il_trial_feb,2026-11-30 00:00:00,2999,usd,subscription,TRUE,TRUE,2025-03-01 00:00:00,2025-02-01 00:00:00,price_2,FALSE,1,sdgfs4536,si_trial,subscription,il_trial_feb,{},2999
+il_incomplete_exp_m,in_incomplete_exp_m,2026-11-30 00:00:00,2999,usd,1 x Basic Plan,TRUE,TRUE,2025-04-10 09:00:00,2025-03-10 09:00:00,price_2,FALSE,1,sub_incomplete_exp_m,si_incomplete_exp_m,subscription,il_incomplete_exp_m,{},2999
+il_incomplete_exp_y,in_incomplete_exp_y,2026-11-30 00:00:00,29990,usd,1 x Annual Plan,TRUE,TRUE,2026-02-20 09:00:00,2025-02-20 09:00:00,price_3,FALSE,1,sub_incomplete_exp_y,si_incomplete_exp_y,subscription,il_incomplete_exp_y,{},29990
