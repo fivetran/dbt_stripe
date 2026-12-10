@@ -167,6 +167,10 @@ base as (
         on subscription_item.plan_id = price_plan.price_plan_id
         and subscription_item.source_relation = price_plan.source_relation
 
+    -- Stripe never bills incomplete_expired subscriptions, and incomplete ones are not active until the first invoice is paid, so neither carries MRR
+    where subscription.status is null
+        or lower(subscription.status) not in ('incomplete', 'incomplete_expired')
+
 ),
 
 normalized as (
